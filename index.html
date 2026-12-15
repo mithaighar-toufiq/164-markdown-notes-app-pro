@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#164 Markdown Notes App Pro — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="3" width="36" height="42" rx="5" fill="#facc15"/><path d="M14 14h20M14 21h20M14 28h13" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/><path d="M32 32l7 7M39 32l-7 7" stroke="#b91c1c" stroke-width="0" fill="none"/><path d="M30 38l4-9 5 2-4 9-6 1z" fill="#1c1917"/></svg>
+      <div>
+        <div class="brand-name">MarkNotes Pro</div>
+        <div class="brand-sub">#164 · Advanced</div>
+      </div>
+    </div>
+    <button id="newNoteBtn" class="primary full">+ New note</button>
+    <label class="side-label" for="searchInput">Search notes</label>
+    <input id="searchInput" type="search" placeholder="Title, text or tag...">
+    <label class="side-label" for="sortSelect">Sort</label>
+    <select id="sortSelect">
+      <option value="updated">Recently updated</option>
+      <option value="created">Recently created</option>
+      <option value="title">Title A-Z</option>
+      <option value="words">Most words</option>
+    </select>
+    <div class="filter-row" role="group" aria-label="Note filters">
+      <button data-filter="all" class="chip active">All</button>
+      <button data-filter="pinned" class="chip">Pinned</button>
+      <button data-filter="archived" class="chip">Archived</button>
+    </div>
+    <h3>Folders</h3>
+    <div id="folderList"></div>
+    <div class="row">
+      <input id="newFolderInput" placeholder="New folder name">
+      <button id="addFolderBtn" class="small">Add</button>
+    </div>
+    <h3>Tags</h3>
+    <div id="tagList" class="tag-cloud"></div>
+    <div class="side-stats" id="sideStats"></div>
+    <label class="import-label">Import .md file
+      <input id="importFile" type="file" accept=".md,.markdown,.txt">
+    </label>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>#164 Markdown Notes App Pro</h1>
+        <p class="sub">Advanced · Write Markdown, see live preview, organise with folders and tags</p>
+      </div>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button data-viewmode="split" class="chip dark active">Split</button>
+        <button data-viewmode="editor" class="chip dark">Editor</button>
+        <button data-viewmode="preview" class="chip dark">Preview</button>
+      </div>
+    </header>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+    <div class="workspace">
+      <section class="notes-pane">
+        <div id="noteList"></div>
+      </section>
+
+      <section class="editor-pane" id="editorPane">
+        <div id="noNote" class="empty-box hidden">No note selected. Create a new note or pick one from the list.</div>
+        <div id="noteEditor">
+          <input id="noteTitle" class="title-input" placeholder="Note title">
+          <div class="meta-bar">
+            <label>Folder<select id="noteFolder"></select></label>
+            <label class="grow">Tags (comma separated)<input id="noteTags" placeholder="work, ideas, urgent"></label>
+          </div>
+          <div class="actions">
+            <button id="pinBtn" class="small">Pin</button>
+            <button id="archiveBtn" class="small">Archive</button>
+            <button id="duplicateBtn" class="small">Duplicate</button>
+            <button id="exportBtn" class="small">Export .md</button>
+            <button id="copyBtn" class="small">Copy Markdown</button>
+            <button id="deleteBtn" class="small danger">Delete</button>
+            <span id="saveState" class="save-state">Saved locally</span>
+          </div>
+          <div class="toolbar" id="mdToolbar" aria-label="Markdown toolbar">
+            <button data-md="bold" title="Bold">B</button>
+            <button data-md="italic" title="Italic"><i>I</i></button>
+            <button data-md="strike" title="Strikethrough"><s>S</s></button>
+            <button data-md="h2" title="Heading">H2</button>
+            <button data-md="ul" title="Bullet list">List</button>
+            <button data-md="ol" title="Numbered list">1. List</button>
+            <button data-md="task" title="Task item">Task</button>
+            <button data-md="quote" title="Quote">Quote</button>
+            <button data-md="code" title="Inline code">Code</button>
+            <button data-md="codeblock" title="Code block">Code block</button>
+            <button data-md="link" title="Link">Link</button>
+            <button data-md="table" title="Table">Table</button>
+            <button data-md="hr" title="Divider">Divider</button>
+          </div>
+          <div class="panes" id="panes">
+            <textarea id="noteBody" class="body-input" placeholder="Write Markdown here... # Heading, **bold**, - list, | table |" spellcheck="false"></textarea>
+            <article id="preview" class="preview" aria-label="Markdown preview"></article>
+          </div>
+          <div class="status-bar" id="statusBar"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">Built by MITHAIGHAR TOUFIQ · Project #164 of 280 · Advanced</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
