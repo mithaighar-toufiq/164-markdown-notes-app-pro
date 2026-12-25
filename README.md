@@ -1,52 +1,46 @@
-# #164 Markdown Notes App Pro — Advanced
+# Markdown Notes App Pro - Backend
 
-Project #164 of the 280-project plan (Advanced 48, #153–200).
+Markdown notes with folders, tags, pinning and archiving, backed by a real REST API.
 
 Built by MITHAIGHAR TOUFIQ
 
-## What it is
+## How to run
 
-An offline Markdown notes app with a split editor / live preview, folders, tags,
-pinning, archiving, search and `.md` export/import. The Markdown renderer is
-hand-written for this project — no library, no CDN.
+```bash
+npm install
+npm start
+```
 
-## Features
+Then open http://localhost:3000 in your browser.
+To use a different port: `PORT=4000 npm start` (on Windows cmd: `set PORT=4000 && npm start`).
 
-- **Own Markdown parser** — headings (h1–h6), bold, italic, bold+italic,
-  strikethrough, inline code, fenced code blocks, bullet/numbered/task lists
-  (with indented items), blockquotes, horizontal rules, links and tables.
-- **Safe rendering** — HTML in a note is escaped before parsing, so raw
-  HTML/script can never run; links only render for `http:`, `https:` and
-  `mailto:` URLs; images render as labelled placeholders (no external loads).
-- **Split view** — editor and preview side by side, with Editor-only and
-  Preview-only modes; preview updates live as you type.
-- **Formatting toolbar** — bold, italic, strikethrough, heading, lists, task,
-  quote, code, code block, link, table and divider insert around the selection.
-- **Organisation** — folders (add/delete; notes move to Unfiled), comma-separated
-  tags with a clickable tag cloud, pin, archive, duplicate, delete (two-step
-  confirm).
-- **Find notes** — full-text search across title/body/tags/folder, filters
-  (All / Pinned / Archived, folder, tag), sorting by updated / created / title /
-  word count; pinned notes stay on top.
-- **Stats** — word count, character count, estimated reading time, created and
-  updated timestamps, library totals in the sidebar.
-- **Portability** — export a note as a `.md` file, copy Markdown to clipboard,
-  import `.md` / `.markdown` / `.txt` files (title taken from the first `#`
-  heading when present). Ctrl/Cmd+S saves.
-- **Persistence** — autosaved to `localStorage` on every keystroke.
+## How it works
 
-## Honest limits
+- `server.js` - Express server. Serves the frontend from `public/` and the REST API below.
+- `data.json` - JSON file store. It is auto-created with seed data on first run and updated on every write. Delete it to reset to seed data. It is gitignored.
+- `public/` - frontend (`index.html`, `style.css`, `script.js`) copied from the original project.
+- Errors are JSON: `400` for invalid input, `404` for missing resources, `409` for duplicates/conflicts.
 
-- Notes live only in this browser on this device — no account, no cloud sync,
-  no sharing. Export `.md` files to back up or move notes.
-- The parser covers the common Markdown subset listed above; it is not a full
-  CommonMark implementation (for example, deeply nested lists and reference-style
-  links are not supported, and remote images are shown as placeholders to keep
-  the app fully offline).
+## API endpoints
 
-## Run
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Server health check |
+| GET | `/api/notes?q=&tag=&folder=&pinned=&archived=` | List/search notes (pinned first) |
+| GET | `/api/notes/:id` | Get one note |
+| POST | `/api/notes` | Create note {title, body, folder, tags, pinned, archived} |
+| PUT | `/api/notes/:id` | Update note (partial fields allowed) |
+| DELETE | `/api/notes/:id` | Delete note |
+| GET | `/api/folders` | List folders |
+| POST | `/api/folders` | Create folder {name} |
+| DELETE | `/api/folders/:id` | Delete folder (its notes move to Unfiled) |
+| GET | `/api/tags` | Tag cloud with counts |
 
-Open `index.html` directly in a browser (works from `file://`). No build step,
-no internet, no external assets.
+Example:
 
-Files: `index.html`, `style.css`, `script.js`, `README.md`.
+```bash
+curl http://localhost:3000/health
+curl http://localhost:3000/api/notes
+```
+
+Built by MITHAIGHAR TOUFIQ

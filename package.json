@@ -1,0 +1,15 @@
+{
+  "name": "164-markdown-notes-app-pro",
+  "version": "1.0.0",
+  "description": "Markdown notes with folders, tags, pinning and archiving, backed by a real REST API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "MITHAIGHAR TOUFIQ",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
